@@ -5,7 +5,6 @@ import com.lifelog.domain.job.dto.JobListResponse;
 import com.lifelog.domain.job.entity.Job;
 import com.lifelog.domain.job.exception.JobErrorCode;
 import com.lifelog.domain.job.repository.JobRepository;
-import com.lifelog.domain.job.repository.JobSpecification;
 import com.lifelog.global.exception.CommonErrorCode;
 import com.lifelog.global.exception.CustomException;
 import com.lifelog.global.response.SliceResponse;
@@ -44,10 +43,9 @@ public class JobService {
 
         // Spring Data 페이지는 0부터 시작
         PageRequest pageable = PageRequest.of(page - 1, size, Sort.by("code"));
-        Page<Job> result = jobRepository.findAll(
-                JobSpecification.search(normalizeKeyword(keyword), code, mainCategoryCode,
-                        middleCategoryCode, subCategoryCode),
-                pageable
+        Page<Job> result = jobRepository.search(
+                normalizeKeyword(keyword), code, mainCategoryCode,
+                middleCategoryCode, subCategoryCode, pageable
         );
 
         return SliceResponse.of(result, JobListResponse.from(result.getContent()));
