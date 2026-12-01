@@ -1,6 +1,7 @@
 package com.lifelog.domain.job.repository;
 
 import com.lifelog.domain.job.entity.Job;
+import com.lifelog.domain.job.entity.Job_;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -23,19 +24,19 @@ public final class JobSpecification {
 
             if (keyword != null) {
                 String pattern = "%" + escapeLike(keyword.toLowerCase(Locale.ROOT)) + "%";
-                predicates.add(cb.like(cb.lower(root.get("name")), pattern, ESCAPE));
+                predicates.add(cb.like(cb.lower(root.get(Job_.name)), pattern, ESCAPE));
             }
             if (code != null) {
-                predicates.add(cb.equal(root.get("code"), code));
+                predicates.add(cb.equal(root.get(Job_.code), code));
             }
             if (mainCategoryCode != null) {
-                predicates.add(cb.equal(root.get("mainCategoryCode"), mainCategoryCode));
+                predicates.add(cb.equal(root.get(Job_.mainCategoryCode), mainCategoryCode));
             }
             if (middleCategoryCode != null) {
-                predicates.add(cb.equal(root.get("middleCategoryCode"), middleCategoryCode));
+                predicates.add(cb.equal(root.get(Job_.middleCategoryCode), middleCategoryCode));
             }
             if (subCategoryCode != null) {
-                predicates.add(cb.equal(root.get("subCategoryCode"), subCategoryCode));
+                predicates.add(cb.equal(root.get(Job_.subCategoryCode), subCategoryCode));
             }
             return cb.and(predicates.toArray(Predicate[]::new));
         };
